@@ -51,7 +51,9 @@ const BlogPage: React.FC<BlogPageProps> = ({ blogPosts }) => {
                         {filteredPosts.map(post => (
                             <div key={post.id} className="bg-white rounded-lg shadow-lg overflow-hidden group">
                                 <div className="overflow-hidden">
-                                  <img src={post.image} alt={post.title} className="w-full h-56 object-cover transform group-hover:scale-110 transition-transform duration-300"/>
+                                  <Link to={`/blog/${post.id}`}>
+                                    <img src={post.image} alt={post.title} className="w-full h-56 object-cover transform group-hover:scale-110 transition-transform duration-300"/>
+                                  </Link>
                                 </div>
                                 <div className="p-6">
                                     <p className="text-secondary font-semibold text-sm">{post.category}</p>
@@ -61,7 +63,12 @@ const BlogPage: React.FC<BlogPageProps> = ({ blogPosts }) => {
                                         <span>By {post.author}</span>
                                         <span>{post.date}</span>
                                     </div>
-                                    <Link to="#" className="inline-block mt-4 text-primary font-bold hover:text-secondary transition-colors">Read More &rarr;</Link>
+                                    <Link 
+                                        to={`/blog/${post.id}`}
+                                        className="inline-block mt-4 text-primary font-bold hover:text-secondary transition-colors"
+                                    >
+                                        Read More &rarr;
+                                    </Link>
                                 </div>
                             </div>
                         ))}

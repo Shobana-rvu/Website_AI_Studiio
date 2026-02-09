@@ -31,6 +31,7 @@ export interface BlogPost {
   image: string;
   excerpt: string;
   category: string;
+  content: string; // Full content for the blog post detail page
 }
 
 export interface Testimonial {

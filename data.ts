@@ -85,9 +85,36 @@ export const destinations: Destination[] = [
 ];
 
 export const blogPosts: BlogPost[] = [
-    { id: 1, title: 'Top 10 Hidden Gems in Europe', author: 'Jane Doe', date: 'October 26, 2023', image: 'https://picsum.photos/seed/blog1/800/600', excerpt: 'Discover stunning locations off the beaten path in Europe this summer.', category: 'Travel Tips' },
-    { id: 2, title: 'A Culinary Journey Through Southeast Asia', author: 'John Smith', date: 'October 22, 2023', image: 'https://picsum.photos/seed/blog2/800/600', excerpt: 'From street food to fine dining, explore the flavors of Asia.', category: 'Food & Travel' },
-    { id: 3, title: 'Packing Essentials for an Adventure Trip', author: 'Emily White', date: 'October 15, 2023', image: 'https://picsum.photos/seed/blog3/800/600', excerpt: 'Never forget these crucial items for your next adventure.', category: 'Guides' },
+    { 
+        id: 1, 
+        title: 'Top 10 Hidden Gems in Europe', 
+        author: 'Jane Doe', 
+        date: 'October 26, 2023', 
+        image: 'https://picsum.photos/seed/blog1/800/600', 
+        excerpt: 'Discover stunning locations off the beaten path in Europe this summer.', 
+        category: 'Travel Tips',
+        content: 'Europe is full of iconic landmarks, but the real magic often lies in the places you won\'t find on a postcard. In this guide, we unveil ten hidden gems that offer breathtaking beauty without the crowds. From the fairytale village of Hallstatt in Austria, nestled by a serene lake, to the rugged, windswept shores of the Faroe Islands, these destinations promise an unforgettable adventure. We\'ll also take you to the vibrant, colorful streets of Burano in Italy and the ancient, cave-dwelling city of Matera. Prepare to be enchanted by the road less traveled.' 
+    },
+    { 
+        id: 2, 
+        title: 'A Culinary Journey Through Southeast Asia', 
+        author: 'John Smith', 
+        date: 'October 22, 2023', 
+        image: 'https://picsum.photos/seed/blog2/800/600', 
+        excerpt: 'From street food to fine dining, explore the flavors of Asia.', 
+        category: 'Food & Travel',
+        content: 'Southeast Asia is a paradise for food lovers. This culinary journey will take you from the bustling street food stalls of Bangkok, where the aroma of pad thai and mango sticky rice fills the air, to the sophisticated flavors of Vietnamese pho in Hanoi. We will explore the rich, complex spices of Malaysian rendang and savor the freshest seafood on the beaches of the Philippines. Each dish tells a story of culture, history, and local ingredients. Join us as we eat our way through one of the most delicious regions on Earth, one bite at a time.' 
+    },
+    { 
+        id: 3, 
+        title: 'Packing Essentials for an Adventure Trip', 
+        author: 'Emily White', 
+        date: 'October 15, 2023', 
+        image: 'https://picsum.photos/seed/blog3/800/600', 
+        excerpt: 'Never forget these crucial items for your next adventure.', 
+        category: 'Guides',
+        content: 'Packing for an adventure trip requires a balance of preparedness and minimalism. This guide breaks down the absolute essentials you\'ll need for any rugged journey. We cover the importance of a durable, comfortable backpack, versatile layered clothing that can handle changing weather, and sturdy waterproof hiking boots. We also discuss crucial gear like a reliable water filter, a compact first-aid kit, a powerful headlamp, and a portable power bank to keep your devices charged. With this checklist, you\'ll be ready to tackle any trail, mountain, or remote landscape with confidence.' 
+    },
 ];
 
 export const testimonials: Testimonial[] = [

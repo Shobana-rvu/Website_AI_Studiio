@@ -16,6 +16,7 @@ import ManageDestinationsPage from './pages/admin/ManageDestinationsPage';
 import ManageBlogPage from './pages/admin/ManageBlogPage';
 import SettingsPage from './pages/admin/SettingsPage';
 import DestinationDetailPage from './pages/DestinationDetailPage';
+import BlogDetailPage from './pages/BlogDetailPage';
 import BookingModal from './components/BookingModal';
 import { destinations as initialDestinations, blogPosts as initialBlogPosts } from './data';
 import { Destination, BlogPost } from './types';
@@ -61,6 +62,7 @@ const Main: React.FC = () => {
                     <Route path="/destinations/:id" element={<DestinationDetailPage onBookNow={handleOpenBookingModal} destinations={destinations} />} />
                     <Route path="/services" element={<ServicesPage />} />
                     <Route path="/blog" element={<BlogPage blogPosts={blogPosts} />} />
+                    <Route path="/blog/:id" element={<BlogDetailPage blogPosts={blogPosts} />} />
                     <Route path="/contact" element={<ContactPage />} />
                     
                     <Route path="/admin/login" element={<AdminLogin setAuth={setIsAdminAuthenticated} />} />
