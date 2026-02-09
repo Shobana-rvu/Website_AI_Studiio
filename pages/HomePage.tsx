@@ -1,10 +1,17 @@
+
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { destinations, testimonials } from '../data';
+import { testimonials } from '../data';
 import { DestinationCard } from '../components/DestinationCard';
 import { UsersIcon, AwardIcon, CompassIcon } from '../components/IconComponents';
+import { Destination } from '../types';
 
-const HomePage: React.FC = () => {
+interface HomePageProps {
+    destinations: Destination[];
+    onBookNow: (destination: Destination) => void;
+}
+
+const HomePage: React.FC<HomePageProps> = ({ destinations, onBookNow }) => {
     const [currentTestimonial, setCurrentTestimonial] = useState(0);
 
     useEffect(() => {
@@ -36,7 +43,7 @@ const HomePage: React.FC = () => {
                 <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">Handpicked by our travel experts, these destinations offer a unique and unforgettable experience.</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                     {destinations.slice(0, 3).map(dest => (
-                        <DestinationCard key={dest.id} destination={dest} />
+                        <DestinationCard key={dest.id} destination={dest} onBookNow={onBookNow} />
                     ))}
                 </div>
                  <div className="text-center mt-12">
@@ -112,5 +119,3 @@ const HomePage: React.FC = () => {
 };
 
 export default HomePage;
-
-// FIX: Remove local duplicate declaration of DestinationCard to resolve import conflict.

@@ -15,6 +15,10 @@ import DashboardPage from './pages/admin/DashboardPage';
 import ManageDestinationsPage from './pages/admin/ManageDestinationsPage';
 import ManageBlogPage from './pages/admin/ManageBlogPage';
 import SettingsPage from './pages/admin/SettingsPage';
+import DestinationDetailPage from './pages/DestinationDetailPage';
+import BookingModal from './components/BookingModal';
+import { destinations as initialDestinations, blogPosts as initialBlogPosts } from './data';
+import { Destination, BlogPost } from './types';
 
 const App: React.FC = () => {
     return (
@@ -27,6 +31,22 @@ const App: React.FC = () => {
 const Main: React.FC = () => {
     const location = useLocation();
     const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
+    const [destinations, setDestinations] = useState<Destination[]>(initialDestinations);
+    const [blogPosts, setBlogPosts] = useState<BlogPost[]>(initialBlogPosts);
+
+    const [bookingModalOpen, setBookingModalOpen] = useState(false);
+    const [selectedDestination, setSelectedDestination] = useState<Destination | null>(null);
+
+    const handleOpenBookingModal = (destination: Destination) => {
+        setSelectedDestination(destination);
+        setBookingModalOpen(true);
+    };
+
+    const handleCloseBookingModal = () => {
+        setBookingModalOpen(false);
+        setSelectedDestination(null);
+    };
+
     const isLoginPage = location.pathname === '/admin/login';
     const isAdminPage = location.pathname.startsWith('/admin') && !isLoginPage;
 
@@ -35,11 +55,12 @@ const Main: React.FC = () => {
             {isAdminPage ? null : !isLoginPage && <Header />}
             <main>
                 <Routes>
-                    <Route path="/" element={<HomePage />} />
+                    <Route path="/" element={<HomePage onBookNow={handleOpenBookingModal} destinations={destinations} />} />
                     <Route path="/about" element={<AboutPage />} />
-                    <Route path="/destinations" element={<DestinationsPage />} />
+                    <Route path="/destinations" element={<DestinationsPage onBookNow={handleOpenBookingModal} destinations={destinations} />} />
+                    <Route path="/destinations/:id" element={<DestinationDetailPage onBookNow={handleOpenBookingModal} destinations={destinations} />} />
                     <Route path="/services" element={<ServicesPage />} />
-                    <Route path="/blog" element={<BlogPage />} />
+                    <Route path="/blog" element={<BlogPage blogPosts={blogPosts} />} />
                     <Route path="/contact" element={<ContactPage />} />
                     
                     <Route path="/admin/login" element={<AdminLogin setAuth={setIsAdminAuthenticated} />} />
@@ -52,13 +73,18 @@ const Main: React.FC = () => {
                     >
                         <Route index element={<Navigate to="dashboard" />} />
                         <Route path="dashboard" element={<DashboardPage />} />
-                        <Route path="destinations" element={<ManageDestinationsPage />} />
-                        <Route path="blog" element={<ManageBlogPage />} />
+                        <Route path="destinations" element={<ManageDestinationsPage destinations={destinations} setDestinations={setDestinations} />} />
+                        <Route path="blog" element={<ManageBlogPage blogPosts={blogPosts} setBlogPosts={setBlogPosts} />} />
                         <Route path="settings" element={<SettingsPage />} />
                     </Route>
                 </Routes>
             </main>
             {isAdminPage ? null : !isLoginPage && <Footer />}
+            <BookingModal
+                isOpen={bookingModalOpen}
+                onClose={handleCloseBookingModal}
+                destination={selectedDestination}
+            />
         </div>
     );
 };

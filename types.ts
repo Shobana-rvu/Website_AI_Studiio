@@ -1,12 +1,23 @@
+
 // FIX: Add React import to resolve 'Cannot find namespace React' error.
 import React from 'react';
+
+export interface ItineraryItem {
+  day: number;
+  title: string;
+  description: string;
+}
 
 export interface Destination {
   id: number;
   name: string;
   country: string;
-  image: string;
+  image: string; // Main card image
+  images: string[]; // Gallery images
   description: string;
+  overview: string;
+  highlights: string[];
+  itinerary: ItineraryItem[];
   price: number;
   continent: 'Europe' | 'Asia' | 'North America' | 'South America' | 'Africa' | 'Oceania';
   travelType: 'Adventure' | 'Relaxation' | 'Cultural' | 'Luxury';

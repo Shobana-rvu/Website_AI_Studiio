@@ -1,11 +1,15 @@
 
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { blogPosts } from '../data';
+import { BlogPost } from '../types';
 
-const BlogPage: React.FC = () => {
+interface BlogPageProps {
+    blogPosts: BlogPost[];
+}
+
+const BlogPage: React.FC<BlogPageProps> = ({ blogPosts }) => {
     const [activeCategory, setActiveCategory] = useState('All');
-    const categories = ['All', 'Travel Tips', 'Food & Travel', 'Guides'];
+    const categories = ['All', ...new Set(blogPosts.map(p => p.category))];
 
     const filteredPosts = activeCategory === 'All' 
         ? blogPosts 
@@ -26,7 +30,7 @@ const BlogPage: React.FC = () => {
             <section className="py-16 md:py-24">
                 <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                     {/* Category Filters */}
-                    <div className="flex justify-center space-x-2 md:space-x-4 mb-12">
+                    <div className="flex justify-center flex-wrap gap-2 md:gap-4 mb-12">
                         {categories.map(category => (
                             <button 
                                 key={category}
@@ -51,8 +55,8 @@ const BlogPage: React.FC = () => {
                                 </div>
                                 <div className="p-6">
                                     <p className="text-secondary font-semibold text-sm">{post.category}</p>
-                                    <h3 className="text-2xl font-bold font-heading text-primary mt-2 mb-3 h-24">{post.title}</h3>
-                                    <p className="text-gray-600">{post.excerpt}</p>
+                                    <h3 className="text-2xl font-bold font-heading text-primary mt-2 mb-3 h-16">{post.title}</h3>
+                                    <p className="text-gray-600 h-20 overflow-hidden">{post.excerpt}</p>
                                     <div className="mt-4 pt-4 border-t border-gray-200 flex justify-between items-center text-sm text-gray-500">
                                         <span>By {post.author}</span>
                                         <span>{post.date}</span>

@@ -1,23 +1,28 @@
 
 import React, { useState, useMemo } from 'react';
-import { destinations } from '../data';
 import { Destination } from '../types';
 import { DestinationCard } from '../components/DestinationCard';
 
-const DestinationsPage: React.FC = () => {
+interface DestinationsPageProps {
+    destinations: Destination[];
+    onBookNow: (destination: Destination) => void;
+}
+
+const DestinationsPage: React.FC<DestinationsPageProps> = ({ destinations, onBookNow }) => {
     const [filters, setFilters] = useState({
         continent: 'All',
         price: 'All',
         type: 'All',
     });
+    const [sortOrder, setSortOrder] = useState('default');
 
     const handleFilterChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
         const { name, value } = e.target;
         setFilters(prev => ({ ...prev, [name]: value }));
     };
     
-    const filteredDestinations = useMemo(() => {
-        return destinations.filter(dest => {
+    const sortedAndFilteredDestinations = useMemo(() => {
+        let result = destinations.filter(dest => {
             const continentMatch = filters.continent === 'All' || dest.continent === filters.continent;
             const typeMatch = filters.type === 'All' || dest.travelType === filters.type;
             const priceMatch = filters.price === 'All' ||
@@ -27,7 +32,16 @@ const DestinationsPage: React.FC = () => {
 
             return continentMatch && typeMatch && priceMatch;
         });
-    }, [filters]);
+
+        if (sortOrder === 'price-asc') {
+            result.sort((a, b) => a.price - b.price);
+        } else if (sortOrder === 'price-desc') {
+            result.sort((a, b) => b.price - a.price);
+        }
+
+        return result;
+
+    }, [filters, destinations, sortOrder]);
 
 
     return (
@@ -46,8 +60,8 @@ const DestinationsPage: React.FC = () => {
                 <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                     {/* Filter Bar */}
                     <div className="bg-white p-6 rounded-lg shadow-lg mb-12 flex flex-col md:flex-row gap-4 items-center">
-                        <h3 className="text-lg font-bold text-primary">Filter Destinations:</h3>
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full md:w-auto flex-grow">
+                        <h3 className="text-lg font-bold text-primary whitespace-nowrap">Filter & Sort:</h3>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full">
                              <select name="continent" value={filters.continent} onChange={handleFilterChange} className="w-full p-2 border border-gray-300 rounded-md">
                                 <option value="All">All Continents</option>
                                 <option value="Europe">Europe</option>
@@ -70,16 +84,21 @@ const DestinationsPage: React.FC = () => {
                                 <option value="Cultural">Cultural</option>
                                 <option value="Luxury">Luxury</option>
                             </select>
+                             <select name="sort" value={sortOrder} onChange={(e) => setSortOrder(e.target.value)} className="w-full p-2 border border-gray-300 rounded-md">
+                                <option value="default">Sort by Default</option>
+                                <option value="price-asc">Price: Low to High</option>
+                                <option value="price-desc">Price: High to Low</option>
+                            </select>
                         </div>
                     </div>
                     
                     {/* Destinations Grid */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                        {filteredDestinations.map(dest => (
-                           <DestinationCard key={dest.id} destination={dest} />
+                        {sortedAndFilteredDestinations.map(dest => (
+                           <DestinationCard key={dest.id} destination={dest} onBookNow={onBookNow} />
                         ))}
                     </div>
-                     {filteredDestinations.length === 0 && (
+                     {sortedAndFilteredDestinations.length === 0 && (
                         <div className="text-center col-span-full py-16">
                             <h3 className="text-2xl font-bold text-primary">No Destinations Found</h3>
                             <p className="text-gray-600 mt-2">Try adjusting your filters to find your perfect trip.</p>
