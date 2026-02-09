@@ -1,0 +1,45 @@
+// FIX: Add React import to resolve 'Cannot find namespace React' error.
+import React from 'react';
+
+export interface Destination {
+  id: number;
+  name: string;
+  country: string;
+  image: string;
+  description: string;
+  price: number;
+  continent: 'Europe' | 'Asia' | 'North America' | 'South America' | 'Africa' | 'Oceania';
+  travelType: 'Adventure' | 'Relaxation' | 'Cultural' | 'Luxury';
+}
+
+export interface BlogPost {
+  id: number;
+  title: string;
+  author: string;
+  date: string;
+  image: string;
+  excerpt: string;
+  category: string;
+}
+
+export interface Testimonial {
+  id: number;
+  name: string;
+  location: string;
+  quote: string;
+  avatar: string;
+}
+
+export interface TeamMember {
+  id: number;
+  name: string;
+  role: string;
+  image: string;
+}
+
+export interface Service {
+  id: number;
+  title: string;
+  description: string;
+  icon: React.ReactNode;
+}
